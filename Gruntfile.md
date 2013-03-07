@@ -1,5 +1,3 @@
-## Gruntfile
-
 **TODO**... (this is badly in need of being rewritten. This page should give a high level overview of what's in the Gruntfile, `grunt.loadNpmTasks('assemble');` and the basics of how to setup the `assemble` task. This page might not be able to keep it's arms and legs to itself, we'll see...) 
 
 
