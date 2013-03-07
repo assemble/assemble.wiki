@@ -43,4 +43,3 @@
 * [[Contributing to Assemble]]
 * [[Extending Assemble]]
 
-
