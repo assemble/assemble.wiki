@@ -8,9 +8,9 @@
 ### Configuration
 
 * [[Configuration]]
-  * [[Gruntfile]]
-  * [[Task and Targets]]
-  * [[Options]]
+* [[Gruntfile]]
+* [[Task and Targets]]
+* [[Options]]
 
 ### Templates
 
@@ -26,8 +26,8 @@
 ### Data and Content
 
 * [[Content]]
-  * [[Data]]
-  * [[Markdown]]
+* [[Data]]
+* [[Markdown]]
 
 
 ### Examples 
@@ -42,4 +42,3 @@
 
 * [[Contributing to Assemble]]
 * [[Extending Assemble]]
-
