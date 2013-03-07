@@ -30,14 +30,15 @@ assemble: {
   ...
 }
 ```
-#### Included Helpers
+#### Default Helpers
 The Handlebars templating engine includes a few built-in helpers: `{{#each}}`, `{{#if}}`, and `{{#unless}}`.
 
-By default, [Assemble](https://github.com/assemble/assemble) also includes a library of **more than 70 additional helpers** from the [assemble/helper](https://github.com/assemble/helper) project . To install:
-  * Run: `npm install assemble-helpers-handlebars`
-  * Then add `assemble-helpers-handlebars` to the `options.helpers` property (as in the example above)
-  * To learn more visit the [assemble-helpers-handlebars][assemble-helpers-handlebars] repo.
-  * Visit the [handlebars helpers documentation][helpers-docs].
+And [Assemble](https://github.com/assemble/assemble) includes a library of more than 70 additional helpers from the [assemble/helper](https://github.com/assemble/helper) project . 
+
+To access the helpers, add `helper` to the devDependencies in your `package.json` and run `npm install`. 
+  * If installed correctly, Assemble will automatically register them. 
+  * Learn how to add your own [[custom helpers]].
+  * Visit the [helper repo](http://github.com/assemble/helper) to learn more and for documentation.
 
 
 
@@ -46,7 +47,6 @@ Type: `Boolean`
 Default: `false`
 
 Remove anything after (and including) the first "." in the destination path, then append this value.
-
 
 
 ## assets
@@ -151,7 +151,7 @@ Some example use cases for `ext`
   * `.md` to build commonly used markdown files, such as `README.md` or `CONTRIBUTING.md` from templates
   * `.txt` to build `humans.txt` or `robots.txt` from templates
   * `.xml` to build sitemaps
-  * `.css`, `.less` etc. for building stylesheets from templates. (See the [assemble-styles](https://github.com/assemble/assemble-styles) project for an example)
+  * `.css`, `.less` etc. for building stylesheets from templates. (See the [assemble-styles](https://github.com/assemble/assemble-styles) project examples)
 
 
 
