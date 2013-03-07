@@ -1,5 +1,3 @@
-## Content
-
 ### Markdown filter
 
 Render markdown files by adding a reference to the file from a template. This is accomplished using a filter (in this case, a handlebars helper).
