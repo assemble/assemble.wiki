@@ -1,6 +1,4 @@
-> Welcome to Assemble's wiki!
-
-**Contributions welcome!**, so feel free to help us update the docs, or let us know if something needs to be fixed or updated.
+> Welcome to the Assemble Wiki! **Contributions welcome!**, so feel free to help us update the docs, or let us know if something needs to be fixed or updated.
 
 ### [[Getting Started]]
 
