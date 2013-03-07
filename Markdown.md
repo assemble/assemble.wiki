@@ -8,13 +8,13 @@ Wouldn't it be awesome if you could just _use markdown however you wanted, where
 
 ---
 
-#### Features
+## Features
 
 **"Include" or import externalized content**
 
 Use the markdown block helper, `{{md}}`, to enable importing of external markdown content.
 
-Example:
+Example "include":
 
 ``` handlebars
 {{md ../path/to/content.md}}
