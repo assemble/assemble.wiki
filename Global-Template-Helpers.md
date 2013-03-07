@@ -1,4 +1,4 @@
-## Proposed
+## TODO
 - [ ] date, time
 - [ ] file name, file name with extension
 - [ ] set active class on current page
