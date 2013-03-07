@@ -30,7 +30,10 @@ assemble: {
   ...
 }
 ```
-The Handlebars templating engine includes a few built-in helpers: `{{#each}}`, `{{#if}}`, and `{{#unless}}`. But Assemble's external helper library, [assemble-helpers-handlebars][assemble-helpers-handlebars], includes **70 additional helpers**. To install:
+#### Included Helpers
+The Handlebars templating engine includes a few built-in helpers: `{{#each}}`, `{{#if}}`, and `{{#unless}}`.
+
+By default, [Assemble](https://github.com/assemble/assemble) also includes a library of **more than 70 additional helpers** from the [assemble/helper](https://github.com/assemble/helper) project . To install:
   * Run: `npm install assemble-helpers-handlebars`
   * Then add `assemble-helpers-handlebars` to the `options.helpers` property (as in the example above)
   * To learn more visit the [assemble-helpers-handlebars][assemble-helpers-handlebars] repo.
