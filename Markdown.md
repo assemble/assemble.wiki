@@ -6,6 +6,8 @@ Wouldn't it be awesome if you could just _use markdown however you wanted, where
 * Keep sections of documents in externalized markdown files, similar to includes or partials, so they can be reused and imported into other documents
 * Embed markdown, or write it "inline" inside HTML documents.
 
+---
+
 #### Features
 
 **"Include" or import externalized content**
