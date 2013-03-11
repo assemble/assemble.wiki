@@ -10,12 +10,12 @@
 ### Templates
 
 * [[Templates]] TODO
-  * [[Layouts]]
-  * [[Pages]]
-  * [[Partials]]
+  * [[Layouts]] TODO
+  * [[Pages]] TODO
+  * [[Partials]] TODO
 * [[Helpers]]
-* [[Collections]]
-* [[Assets]]
+* [[Collections]] TODO
+* [[Assets]] TODO
 
 
 ### Data and Content
