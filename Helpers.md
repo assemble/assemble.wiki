@@ -1,3 +1,3 @@
 TODO... needs work.
 
-Visit the [helper-library](http://github.com/assemble/helper-library) repo for information about Assemble's library of included helpers. 
+Visit the [helper-library](https://github.com/assemble/helper-lib) repo for information about Assemble's library of included helpers. 
