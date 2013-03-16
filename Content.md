@@ -12,7 +12,7 @@ TODO...
 TODO...
 
 ## Markdown
-
+Read [[more about Markdown|markdown]]
 Render markdown files by adding a reference to the file from a template. This is accomplished using a filter (in this case, a handlebars helper).
 
 If you need to add content to a page, and you want to do so by "pulling in" the content from another (external) file, and you've chosen markdown to do the job - then you would use the `md` filter.
