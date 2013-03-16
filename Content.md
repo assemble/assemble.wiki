@@ -1,4 +1,17 @@
-### Markdown
+TODO
+* Consolidate markdown info with [[Markdown]] page.
+* Give high level overview of available content types.
+
+## HTML
+TODO...
+
+## Plain Text
+TODO...
+
+## YAML
+TODO...
+
+## Markdown
 
 Render markdown files by adding a reference to the file from a template. This is accomplished using a filter (in this case, a handlebars helper).
 
