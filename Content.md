@@ -79,4 +79,4 @@ assemble: {
 Learn more about:
   * [[Build configuration|gruntfile]]
   * Using [[templates]]
-  * [[Default configuration settings|default-settings]]
+  * [[Default configuration settings|defaults]]
