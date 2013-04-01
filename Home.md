@@ -25,9 +25,11 @@
 
 ### Data and Content
 
-* [[Content]]
+* [[YAML Front Matter]]
 * [[Data]]
+* [[Content]]
 * [[Markdown]]
+
 
 
 ### Examples 
