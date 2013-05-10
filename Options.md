@@ -1,61 +1,10 @@
-## engine
-Type: `String`
-Default: `handlebars`
-
-The engine to use for processing client-side templates. Assemble ships Handlebars as the default template engine, if you are interested in using a different engine visit the documentation to see an up-to-date list of template engines.
-
-Pull requests are welcome for additional template engines. Since we're still working to update the docs, you many also contact [@doowb](http://github.com/doowb) for more information or create an [Issue](https://github.com/assemble/assemble/issues).
-
-
-## helpers
-Type: `String`
-Default: `undefined`
-
-Path defined to a directory of helpers to use with the specified template engine. For convenience you can store paths to helpers in `./config/helpers.json`:
-
-`helpers.json`
-
-``` json
-{
-  "handlebars": "./some/path/handlebars/helpers",
-}
-```
-
-Then for each directory of helpers you wish to use, add a corresponding underscore template to the `assemble` task options, like this:
-``` js
-assemble: {
-  options: {
-    helpers: '<%= helpers.handlebars %>
-  },
-  ...
-}
-```
-#### Default Helpers
-The Handlebars templating engine includes a few built-in helpers: `{{#each}}`, `{{#if}}`, and `{{#unless}}`.
-
-And [Assemble](https://github.com/assemble/assemble) includes a library of more than 70 additional helpers from the [assemble/helper](https://github.com/assemble/helper) project . 
-
-To access the helpers, add `helper` to the devDependencies in your `package.json` and run `npm install`. 
-  * If installed correctly, Assemble will automatically register them. 
-  * Learn how to add your own [[custom helpers]].
-  * Visit the [helper repo](http://github.com/assemble/helper) to learn more and for documentation.
-
-
-
-## flatten
-Type: `Boolean`
-Default: `false`
-
-Remove anything after (and including) the first "." in the destination path, then append this value.
-
+See the [Options]({{url.wiki.options}}) section on the Wiki for more information.
 
 ## assets
-Type: `String`
-Default: `false`
+Type: `String` (optional)
+Default: `undefined`
 
-TODO...
-
-Used by the `{{assets}}` template to resolve the relative path to the dest assets folder from the dest file.
+Used with the `\{{assets}}` variable to resolve the relative path from the _dest file_ to the _assets_ folder.
 
 Example:
 
@@ -70,7 +19,7 @@ assemble: {
 Example usage:
 
 ``` html
-<link href="{{assets}}/css/styles.css" rel="stylesheet">
+<link href="\{{assets}}/css/styles.css" rel="stylesheet">
 ```
 Resulting in:
 
@@ -80,51 +29,159 @@ Resulting in:
 
 
 ## data
-Type: `String`
+Type: `Object|Array` (optional)
 Default: `src/data`
 
-Load data for templates and [configuration](https://github.com/assemble/assemble/blob/master/docs/config.md) from specified `JSON` and/or `YAML` files.
+Retrieves data from any specified `JSON` and/or `YAML` files to populate the templates when rendered. Data gets passed through the `data` object to the options on the assemble task, then to the context in your templates. 
+
+Also useful for specifying [configuration][config] data, such as when to render certain templates. 
+
+
+### Use `options.data` for pages
+
+`page.json`
+
+``` json
+{
+  "production": false
+}
+```
+
+``` handlebars
+{{#page.production}}
+<link href="assets/bootstrap.min.css" rel="stylesheet">
+{{else}}
+<link href="assets/bootstrap.css" rel="stylesheet">
+{{/page.production}}
+```
 
 Example:
-
 ``` js
 assemble: {
   options: {
-    data: ['src/data/*.json', 'config/global.json']
+    data: ['src/data/*.{json,yml,yaml}', 'config/global.json', 'styles/bootstrap.json']
   },
   ...
 }
 ```
-Example `widget.json` data file:
+
+### Use `options.data` for components
+
+**"Widget" Example**
+
+Data: `widget.json` (or `widget.yml`)
 ``` json
 {
   "name": "Square Widget",
   "modifier": "widget-square"
 }
-
 ```
-Example `widget.hbs` template:
+
+Template: `widget.hbs`
 ``` html
-<div class="widget {{ widget.modifier }}">{{ widget.name }}</div>
+<div class="widget \{{ widget.modifier }}">\{{ widget.name }}</div>
 ```
 
 Compiled result after running `grunt assemble`:
 ``` html
 <div class="widget widget-square">Square Widget</div>
 ```
-Also see: [YAML front matter] todo...
+Also see: [YAML front matter][yaml] todo...
 
 
+### Use `options.data` for metadata
+
+Add `package.json` to the `data` object:
+
+``` javascript
+assemble {
+  myProject: {
+    options: {
+      data: 'package.json' // or '**/*.json'
+    },
+    files: {
+      'dest': ['src/templates/**/*.hbs']
+    }
+  }
+}
+```
+
+We can now use variables throughout our templates to grab metadata from `package.json`:
+
+* `{{package.verson}}`
+* `{{package.name}}`
+* `{{package.description}}`
+* `{{package.author.url}}`
+* `{{package.author.name}}`
 
 
-## ext
-Type: `String`
-Default: `.html`
+## layout
+Type: `String` (optional)
+Default: `undefined`
 
-Specify the file extension to use for destination files. Example:
+If set, this defines the layout file to use for that [target][tasks-and-targets]. Unlike Jekyll, Assemble requires a file extension since you are not limited to using a single file type.
+
+[tasks-and-targets]: http://gruntjs.com/configuring-tasks#task-configuration-and-targets
+
+## partials
+Type:  `Object|Array` (optional)
+Default: `undefined`
+
+Specify the Handlebars partials files or directories of files to be used. 
+
+``` javascript
+assemble {
+  myProject: {
+    options: {
+      partials: ['path/to/your/partials/**/*.hbs', 'path/to/snippets/**/*.hbs']
+    },
+    files: {
+      'dest': ['src/templates/**/*.hbs']
+    }
+  }
+}
+```
+
+Handleabars partial syntax: `{{> navbar }}`
+
+
+## engine
+Type: `String` (optional)
+Default: `handlebars`
+
+The engine to use for processing client-side templates. Assemble ships Handlebars as the default template engine, if you are interested in using a different engine visit the documentation to see an up-to-date list of template engines.
+
+Pull requests are welcome for additional template engines. Since we're still working to update the docs, you many also contact [@doowb](http://github.com/doowb) for more information or create an [Issue][assemble-issues].
+
+
+## helpers
+Type: `Object|Array` (optional)
+Default: [helper-lib](http://github.com/assemble/helper-lib)
+
+Path defined to a directory of custom helpers to use with the specified template engine. Assemble currently includes more than **[100+ built-in Handlebars helpers]({{url.helpers.repo}})**, since Handlebars is the default engine for Assemble.
 
 ``` js
 assemble: {
+  options: {
+    helpers: ['your/custom/helpers']
+  },
+  ...
+}
+```
+
+
+## ext
+Type: `String` (optional)
+Default: `.html`
+
+Specify the file extension for destination files. Example:
+
+Learn more about [ext][options]
+
+``` js
+assemble: {
+
+  // Build sitemap from JSON and templates
   sitemap: {
     options: {
       ext: '.xml'
@@ -133,6 +190,8 @@ assemble: {
       '.': ['path/to/sitemap.tmpl']
     }
   },
+
+  // Build README from YAML and templates
   readme: {
     options: {
       ext: '.md'
@@ -144,55 +203,15 @@ assemble: {
 }
 ```
 
-**Examples**
+## flatten
+Type: `Boolean`
+Default: `false`
 
-Some example use cases for `ext`
+Remove anything after (and including) the first "." in the destination path, then append this value. In other words, when they are are generated from different source folders this "flattens" them into the same destination directory. See [building the files object dynamically][files-object] for more information on files formats.
 
-  * `.md` to build commonly used markdown files, such as `README.md` or `CONTRIBUTING.md` from templates
-  * `.txt` to build `humans.txt` or `robots.txt` from templates
-  * `.xml` to build sitemaps
-  * `.css`, `.less` etc. for building stylesheets from templates. (See the [assemble-styles](https://github.com/assemble/assemble-styles) project examples)
+## YAML options
 
-
-
-## layout
-Type: `String`
-Default: `undefined`
-
-Path to the layout to be used.
-
-``` js
-assemble: {
-  options: {
-    layout: 'src/layouts/default.hbs'
-  },
-  files: {
-    'docs': ['src/files/*.hbs']
-  }
-}
-```
-
-
-## partials
-Type: `String`
-Default: `undefined`
-
-Accepts [minimatch](https://github.com/isaacs/minimatch) patterns to define the Handlebars partials files, or paths to the directories of files to be used.
-
-``` js
-assemble: {
-  options: {
-    partials: ['src/partials/*.hbs', 'src/snippets/*.hbs']
-  },
-  files: {
-    'docs': ['src/files/*.hbs']
-  }
-}
-```
-
-### YAML options
 Assemble makes the following options available from `js-yaml`. See [js-yaml](https://github.com/nodeca/js-yaml) for more information.
-
 
 ## filename
 Type: `String`
@@ -200,16 +219,43 @@ Default: `null`
 
 String to be used as a file path in error/warning messages.
 
-
 ## strict
 Type: `Boolean`
 Default: `false`
 
 Makes the loader to throw errors instead of warnings.
 
-
 ## schema
 Type: `String`
 Default: `DEFAULT_SCHEMA`
 
 Specifies a schema to use.
+
+
+
+## Custom Options
+## Contexts
+A common use case for custom options is to add contexts for `development` and `production` environments:
+
+``` javascript
+assemble {
+  myProject: {
+    options: {
+      development: true,
+      production: false
+    },
+    files: {
+      'dest': ['src/templates*.hbs']
+    }
+  }
+}
+```
+In your templates just wrap sections with these contexts to include or exclude content based on current working environment.
+``` hbs
+\{{#development}}
+<script src="script.js"></script>
+\{{/development}}
+\{{#production}}
+<script src="script.min.js"></script>
+\{{/production}}
+```
