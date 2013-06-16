@@ -1,6 +1,6 @@
 ## Assemble Options
 
-### data
+### [[data|Options Data]]
 Type: `Object|Array` (optional)
 Default: `src/data`
 
@@ -12,7 +12,7 @@ options: { data: 'src/data/**/*.{json,yml}' }
 
 Note that `assemble` merges the task and target-level data for `options.data`.
 
-### layout
+### [[layout|Options Layout]]
 Type: `String` (optional)
 Default: `undefined`
 
@@ -24,7 +24,7 @@ Layouts are optional and may be defined at the task and/or [target][tasks-and-ta
 options: { layout: 'src/layouts/default.hbs' }
 ```
 
-### assets
+### [[assets|Options Assets]]
 Type: `String` (optional)
 Default: `undefined`
 
@@ -34,7 +34,7 @@ Path to the "assets" or "public" directory that will be used by dest files. Asse
 options: { assets: 'docs/assets' }
 ```
 
-### partials
+### [[partials|Options Partials]]
 Type:  `Object|Array` (optional)
 Default: `undefined`
 
@@ -46,13 +46,14 @@ options: { partials: 'src/partials/**/*.hbs' }
 Note that `assemble` merges the task and target-level data for `options.partials`.
 
 
-## flatten
+### flatten
 Type: `Boolean`
 Default: `false`
 
 Remove anything after (and including) the first "." in the destination path, then append this value. In other words, when they are are generated from different source folders this "flattens" them into the same destination directory. See [building the files object dynamically][files-object] for more information on files formats.
 
-### ext
+
+### [[ext|Options Ext]]
 Type: `String` (optional)
 Default: `.html`
 
@@ -80,7 +81,7 @@ assemble: {
 Learn more about the [[ext option|ext]].
 
 
-### engine
+### [[engine|Options Engine]]
 Type: `String` (optional)
 Default: `handlebars`
 
@@ -89,7 +90,7 @@ The engine to use for processing client-side templates. Assemble ships Handlebar
 Also, we welcome pull requests for additional template engines. If you have questions please create an [Issue][assemble-issues].
 
 
-### helpers
+### [[helpers|Options Helpers]]
 Type: `Object|Array` (optional)
 Default: 100+ helpers from [helper-lib][] 
 
@@ -104,24 +105,24 @@ options: { helpers: 'your/custom/helpers' }
 [helper-lib]: http://github.com/assemble/helper-lib
 
 
-### YAML Front Matter Options
+## [[YAML Front-Matter]] Options
 
-#### layout
+### [[layout|Options Layout]]
 type: `string`
 default: `undefined`
 
-Specifies the `layout` file to be used. Layouts defined in YFM will override layouts defined in the Gruntfile.
+Specifies the [[layout|Layouts]] file to be used. Layouts defined in [[YFM|YAML front matter]] will override layouts defined in the Gruntfile.
 
 
-#### published
+### published
 type: `boolean`
-default: false
+default: true
 
 
 
-### Custom Options
+## Custom Options
 
-Custom, user-defined variables may be specified in the `options` of the assemble task or target. Any variables defined in the options will be added to the _root of the data context_ and thus they will also be available in any templates. 
+Custom, user-defined variables may be specified in the [[options]] of the assemble task or target. Any variables defined in the options will be added to the _root of the data context_ and thus they will also be available in any templates. 
 
 For example, given we have specified the custom option `production`:
 
@@ -142,15 +143,15 @@ And given the following templates:
 <script src="dist/assets/script.js"></script>
 {{/if}}
 ```
-Since `production: false` is defined in the Assemble task options, the following HTML with the _non-minified_ script tag will be rendered:
+Since `production: false` is defined in the Assemble [[task options|Options]], the following HTML with the _non-minified_ script tag will be rendered:
 
 ``` html
 <script src="dist/assets/script.js"></script>
 ```
 
-#### Example: Include/Exclude Content
+### Example: Including/Excluding Content
 
-A common use case for specifying custom options is for easily "including" or "excluding" content based on current "development status", such as `dev` and `prod`. 
+A common use case for specifying custom options is for easily "including" or "excluding" content based on current "development status", such as `dev` or `prod`. 
 
 ``` javascript
 assemble {
@@ -174,48 +175,8 @@ In your templates, to include or exclude content based on current development st
 ```
 
 
-Following is a brief exerpt from the Grunt.js wiki, please see [Grunt.js Wiki: Configuring Tasks](https://github.com/gruntjs/grunt/wiki/Configuring-tasks) for more information. Grunt.js offers far more functionality than what we reference here.
-
-### Grunt.js Options
-
-Inside a task configuration, an `options` property may be specified to override built-in defaults.  In addition, each target may have an `options` property which is specific to that target.  Target-level options will override task-level options.
-
-The `options` object is optional and may be omitted if not needed.
-
-```js
-grunt.initConfig({
-  concat: {
-    options: {
-      // Task-level options may go here, overriding task defaults.
-    },
-    foo: {
-      options: {
-        // "foo" target options may go here, overriding task-level options.
-      },
-    },
-    bar: {
-      // No options specified; this target will use task-level options.
-    },
-  },
-});
-```
-
-#### Building the Files Object Dynamically
-
-When you want to process many individual files, a few additional properties may be used to build a files list dynamically. These properties may be specified in both "Compact" and "Files Array" mapping formats. (from [Grunt.js Wiki: Configuring Tasks](https://github.com/gruntjs/grunt/wiki/Configuring-tasks))
-
-* `expand` Set to `true` to enable the following options:
-* `cwd` All `src` matches are relative to (but don't include) this path.
-* `src` Pattern(s) to match, relative to the `cwd`.
-* `dest` Destination path prefix.
-* `ext` Replace any existing extension with this value in generated `dest` paths.
-* `flatten` Remove all path parts from generated `dest` paths.
-* `rename` This function is called for each matched `src` file, (after extension renaming and flattening). The `dest` and matched `src` path are passed in, and this function must return a new `dest` value.  If the same `dest` is returned more than once, each `src` which used it will be added to an array of sources for it.
-
-[grunt-target]: (http://github.com/gruntjs/grunt/)
-
-
 ## Related info: 
+* [[Gruntfile]]
 * [[Variables]]
 * [[Markdown Options|Markdown]]
 * [[YAML Options]]* 
