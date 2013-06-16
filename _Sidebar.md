@@ -1,5 +1,7 @@
 [[Home]]
 
+## [[About]]
+
 ### [[Getting Started]]
 
 ### Configuration
