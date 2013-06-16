@@ -2,8 +2,6 @@
 
 **Contributions welcome!**, feel free to help us update the docs or [let us know]({{docs.issues}}) if something needs to be fixed or updated.
 
-[[Home]]
-
 ### [[Getting Started]]
 
 
