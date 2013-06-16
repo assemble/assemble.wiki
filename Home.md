@@ -1,46 +1,41 @@
-> Welcome to Assemble's wiki!
+> Welcome to the wiki for Assemble!
 
-**Contributions welcome!**, so feel free to help us update the docs, or let us know if something needs to be fixed or updated.
-
+**Contributions welcome!**, feel free to help us update the docs or [let us know]({{docs.issues}}) if something needs to be fixed or updated.
 
 ### [[Getting Started]]
 
-### Configuration
-
-* [[Configuration]]
-* [[Gruntfile]]
-* [[Task and Targets]]
-* [[Options]]
 
 ### Templates
 
 * [[Templates]]
   * [[Layouts]]
-  * [[Pages]]
-  * [[Partials]]
-* [[Helpers]]
-* [[Collections]]
-* [[Assets]]
 
 
-### Data and Content
-
-* [[YAML Front Matter]]
-* [[Data]]
-* [[Content]]
-* [[Markdown]]
+* [[Helpers]] 
+* [[Collections]] 
+* [[Assets]] 
 
 
 
 ### Examples 
 
-* [[Creating a New Site]]
-* [Basic Examples](https://github.com/assemble/assemble/tree/master/examples/simple)
-* [Dynamic Grid](https://github.com/assemble/assemble/tree/master/examples/advanced)
-* [Dynamic Table](https://github.com/assemble/assemble/tree/master/examples/advanced)
-* [[Generate Forms]]
+* [Creating a Basic Site](https://github.com/assemble/assemble-examples)
 
-### Contributing
 
-* [[Contributing to Assemble]]
-* [[Extending Assemble]]
+
+
+
+
+
+### Related Projects
+
+* [assemble-less](https://github.com/assemble/assemble-less)
+
+
+
+
+
+
+---
+
+_This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._

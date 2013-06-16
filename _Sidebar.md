@@ -1,39 +1,36 @@
 ### [[Getting Started]]
 
-### Configuration
-
-* [[Configuration]]
-* [[Gruntfile]]
-* [[Task and Targets]] TODO
-* [[Options]]
 
 ### Templates
 
-* [[Templates]] TODO
-  * [[Layouts]] TODO
-  * [[Pages]] TODO
-  * [[Partials]] TODO
-* [[Helpers]]
-* [[Collections]] TODO
-* [[Assets]] TODO
+* [[Templates]]
+  * [[Layouts]]
 
 
-### Data and Content
+* [[Helpers]] 
+* [[Collections]] 
+* [[Assets]] 
 
-* [[Content]]
-* [[Data]] TODO
-* [[Markdown]]
 
 
 ### Examples 
 
-* [[Creating a New Site]] TODO
-* [Basic Examples](https://github.com/assemble/assemble/tree/master/examples/simple)
-* [Dynamic Grid](https://github.com/assemble/assemble/tree/master/examples/advanced)
-* [Dynamic Table](https://github.com/assemble/assemble/tree/master/examples/advanced)
-* [[Generate Forms]] TODO
+* [Creating a Basic Site](https://github.com/assemble/assemble-examples)
 
-### Contributing
 
-* [[Contributing to Assemble]] TODO
-* [[Extending Assemble]] TODO
+
+
+
+
+
+### Related Projects
+
+* [assemble-less](https://github.com/assemble/assemble-less)
+
+
+
+
+
+---
+
+_This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._
