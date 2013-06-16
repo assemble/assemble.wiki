@@ -1,35 +1,36 @@
 ## Built-in Variables
 
-### `assemble.options` variables
+### `assemble.options`
 Assemble includes a number of built-in variables with pre-defined behavior, the values of these variables can be defined in the `assemble.options` at the task or target level. 
 
-* `assets`
-* `data`
-* `engine`
-* `helpers`
-* `ext`
-* `layout`: Layouts are optional and assemble will build pages without one. However, when a layout is specified the file _must contain a `{{> body }}`_ tag, since this tag indicates where the content from each file in a target should be inserted.
-* `partials`
-* `collections`
-* `removeHbsWhitespace`: 
-* `{{> body }}`: Although layouts are optional, this tag is required for content to be pulled into a layout.
+* [[`assets`|Options Assets]]: directory that contains commonly used "assets" for a project, such as images, fonts, javascripts and stylesheets. Assemble will generate a relative path from dest files to the given `assets` directory.
+* [[`data`|Options Data]]: path to data files to supply the data that will be passed into templates.
+* [[`engine`|Options Engine]]: engine to be used for processing templates. Handlebars is the default.
+* [[`helpers`|Options Helpers]]: path to custom helper(s) to be registered and used by the current template engine. Handlebars is the default.
+* [[`ext`|Options Ext]]: extension to be used for `dest` files.
+* [[`layout`|Options Layout]]: [[Layouts]] are optional and assemble will build [[pages]] without one. However, when a layout is specified the file _must contain a `{{> body }}`_ tag, since this tag indicates where the content from each file in a target should be inserted. Also see 
+* [[`partials`|Options Partials]]: the partials or "includes" to be used with [[pages]].
+* [[`collections`|Options Collections]]:
+* `removeHbsWhitespace`: remove extraneous whitespace added by Handlebars in rendered files.
+* [[`{{> body }}`|Layouts]]: Whenever a layout is used, the `{{> body }}` tag must be included in order for content from pages to be "pulled in".
+
+Also see the [[Options wiki page]]
 
 
 ### Page variables
 The following variables are defined on the `page` object, which exposes data for the "current page" at build time:
 
-* `absolute`: 
-* `basename`: equivalent to node [path.basename][path-basename]. `{{basename 'index.html'}}`, returns `index`, can also be used with `page` variable: `{{basename page}}`.
-* `dirname`:
-* `ext`:
-* `extname`:
-* `filename`: equivalent to ([path.basename][path-basename] + [path.extname][path-extname]), `{{filename 'index.html'}}`, returns `index.html`. Can also be used with `page` variable: `{{filename page}}`.
-* `pageName`: deprecated, use `pagename` or `filename`
-* `pagename`: returns basename for current page from the root of the context
+* `{{basename}}`: Equivalent to node [path.basename][path-basename], returns the basename for the current page from the root of the context. Example: `{{basename 'index.html'}}`, returns "index", can also be used with the [[`page`|Pages]] variable: `{{basename page}}`.
+* `{{dirname}}`: equivalent to node [path.dirname][path-dirname].
+* `{{ext}}`: equivalent to node [path.extname][path-extname].
+* `{{extname}}`: alias for `ext`
+* `{{filename}}`: equivalent to ([path.basename][path-basename] + [path.extname][path-extname]), `{{filename 'index.html'}}`, returns `index.html`. Can also be used with `page` variable: `{{filename page}}`.
+* `{{pagename}}`: alias for `basename`.
+* `{{pageName}}`: deprecated, use `pagename` or `filename`
 
 [path-basename]: http://nodejs.org/api/path.html#path_path_basename_p_ext
 [path-extname]: http://nodejs.org/api/path.html#path_path_extname_p
-
+[path-dirname]: http://nodejs.org/api/path.html#path_path_dirname_p
 
 
 
