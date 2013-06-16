@@ -1,4 +1,4 @@
-# Built-in Variables
+## Built-in Variables
 
 You won't see the following in Assemble: 
 
@@ -6,7 +6,7 @@ You won't see the following in Assemble:
 * Required directories for `_layouts`, `_posts` or `_anything-else`. Assemble is Grunt.js plugin, so you have as much flexibility as you would with any other Grunt.js plugin. Your project structure is whatever you want it to be. You can put your layouts, pages, posts, partials or any other files wherever you want them to be. You can use an `includes` directory instead of `partials`. In fact, you could add a hundred [targets]() in the assemble task in your Gruntfile, and use a different convention for each one if you had a reason. 
 * "blog awareness". Which really means "if you put your stuff in a specific folder, and you name it exactly as required, then the parser will find your pages and render them into a blog". But Assemble isn't worried about where you go, and how long you'll be out. You're a semi-responsible very bearded adult, you should be able to make your own choices. Bottom line: Assemble is "beard aware". Wait... Assemble helps you make choices about your beard. Nevermind let's just move on.
 
-## `assemble.options` variables
+### `assemble.options` variables
 Assemble includes a number of built-in variables with pre-defined behavior, the values of these variables can be defined in the `assemble.options` at the task or target level. 
 
 * `assets`
@@ -21,7 +21,7 @@ Assemble includes a number of built-in variables with pre-defined behavior, the 
 * `{{> body }}`: Although layouts are optional, this tag is required for content to be pulled into a layout.
 
 
-## Page variables
+### Page variables
 The following variables are defined on the `page` object, which exposes data for the "current page" at build time:
 
 * `absolute`: 
@@ -37,26 +37,6 @@ The following variables are defined on the `page` object, which exposes data for
 [path-extname]: http://nodejs.org/api/path.html#path_path_extname_p
 
 
-### Contexts (? @doowb, how should this be described?)
-
-* `this`: example: `this.title`
-* `page`: example: `page.title`
-* `root`: example: `title`
-
-* `options.page`: exposes data for the "current" page at build time
-* `options.pages`: 
-* `options.dest`:
-* `options.src`:
-
-
-## Grunt.js Options:
-* `expand` Set to `true` to enable the following options:
-* `cwd` All `src` matches are relative to (but don't include) this path.
-* `src` Pattern(s) to match, relative to the `cwd`.
-* `dest` Destination path prefix.
-* `ext` Replace any existing extension with this value in generated `dest` paths.
-* `flatten` Remove all path parts from generated `dest` paths.
-* `rename` This function is called for each matched `src` file, (after extension renaming and flattening). The `dest` and matched `src` path are passed in, and this function must return a new `dest` value.  If the same `dest` is returned more than once, each `src` which used it will be added to an array of sources for it.
 
 
 ### Example usage
@@ -77,7 +57,7 @@ assemble: {
 }
 ```
 
-### YAML Front-Matter Variables
+## YAML Front-Matter Variables
 
 * `categories`: a catetory, or an array of categories that are associated with this page. These should be provided in the yaml header.
 * `tags`: List of tag objects that are associated with this page. These should be provided in the yaml header.
@@ -149,7 +129,7 @@ Collection methods currently use the [inflection](https://github.com/dreamerslab
 If words you wish to use are either missing or don't work properly, please let us know by [creating an Issue](https://github.com/assemble/assemble/issues/) on Assemble's GitHub repository.
 
 
-## Custom options / user-defined variables
+## User-defined variables / custom options 
 You may add any custom variable you require to the `assemble` task or target options. Custom variables are added to the _root of the data context_ and be available in any templates. 
 
 For example, given that the custom variable `production` is set to `false`:
@@ -182,6 +162,21 @@ Will render the HTML for the _non-minified_ script tag:
 * `title`: page title provided by the page yaml header
 * `url`: full URL of the page from the page root
 * `date`: date the page was generated
+
+
+## Grunt.js Options:
+* `expand` Set to `true` to enable the following options:
+* `cwd` All `src` matches are relative to (but don't include) this path.
+* `src` Pattern(s) to match, relative to the `cwd`.
+* `dest` Destination path prefix.
+* `ext` Replace any existing extension with this value in generated `dest` paths.
+* `flatten` Remove all path parts from generated `dest` paths.
+* `rename` This function is called for each matched `src` file, (after extension renaming and flattening). The `dest` and matched `src` path are passed in, and this function must return a new `dest` value.  If the same `dest` is returned more than once, each `src` which used it will be added to an array of sources for it.
+
+
+## Related info
+
+* [[options]]
 
 
 

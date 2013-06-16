@@ -7,11 +7,14 @@
 
 
 * [[Options]]
-    * [[Ext|Options Ext]]
-    * [[Assets|Options Assets]]
-    * [[Custom Helpers|Options Helpers]]
-    * [[Assets|Options Assets]] 
-    * [[Layout|Options Layout]] 
+    * [[options.ext|Options Ext]]
+    * [[options.assets|Options Assets]]
+    * [[options.helpers|Options Helpers]]
+    * [[options.engine|Options Engine]]
+    * [[options.assets|Options Assets]] 
+    * [[options.layout|Options Layout]]
+    * [[options.collections|Options Collections]]
+    * [[options.partials|Options Partials]]
 * [[Variables]]
 * [[Methods]]
 
@@ -23,6 +26,13 @@
 
 * [[Built-in Helpers]] 
 * [[Collections]] 
+
+
+### Data and Content
+
+* [[Data]]
+    * [[YAML]]
+
 
 
 
