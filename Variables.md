@@ -17,6 +17,16 @@ Assemble includes a number of built-in variables with pre-defined behavior, the 
 Also see the [[Options wiki page]]
 
 
+## Grunt.js Options:
+* `expand` Set to `true` to enable the following options:
+* `cwd` All `src` matches are relative to (but don't include) this path.
+* `src` Pattern(s) to match, relative to the `cwd`.
+* `dest` Destination path prefix.
+* `ext` Replace any existing extension with this value in generated `dest` paths.
+* `flatten` Remove all path parts from generated `dest` paths.
+* `rename` This function is called for each matched `src` file, (after extension renaming and flattening). The `dest` and matched `src` path are passed in, and this function must return a new `dest` value.  If the same `dest` is returned more than once, each `src` which used it will be added to an array of sources for it.
+
+
 ### Page variables
 The following variables are defined on the `page` object, which exposes data for the "current page" at build time:
 
@@ -34,30 +44,12 @@ The following variables are defined on the `page` object, which exposes data for
 
 
 
-### Example usage
-
-``` js
-assemble: {
-  // Task options
-  options: {
-    data: ['src/one/*.json']
-  },
-  ghpages: {
-    // Target options
-    options: {
-      data: ['src/two/*.{yml,json}']
-    }
-    files: { 'docs/': ['src/templates/*.hbs'] }
-  }
-}
-```
-
 ## YAML Front-Matter Variables
 
 * `categories`: a catetory, or an array of categories that are associated with this page. These should be provided in the yaml header.
 * `tags`: List of tag objects that are associated with this page. These should be provided in the yaml header.
-* `next`: The full/relative? URL to the "next" page. The next page will be the next page from the pages list. Can be overridden in the yaml header.
-* `previous`: The full/relative? URL to the "previous" page. The previous page will the previous page from the pages list. Can be overridden in the yaml header.
+
+
 * `custom`: Any custom front matter that you specify will be available under `page`. For example, if you specify `something: true` in a page's front matter, that value will be available in templates as `page.something`"
 * `layout`: the layout to be used for the current page. Overrides any layouts defined in the `assemble.options`, at the task and target level, 
 * `published`: Use `published: false` in the [[YFM|YAML Front Matter]] of a page to exclude the page from being rendered. 
@@ -68,6 +60,42 @@ title: Just testing some stuff on this page, it should not be published
 published: false
 ---
 ```
+
+## User-defined variables / custom options 
+You may add any custom variable you require to the `assemble` task or target options. Custom variables are added to the _root of the data context_ and be available in any templates. 
+
+For example, given that the custom variable `production` is set to `false`:
+
+``` js
+assemble: {
+  options: {
+    production: false
+  },
+  ...
+}
+```
+This template:
+
+``` html
+{{#if production}}
+<script src="dist/assets/script.min.js"></script>
+{{else}}
+<script src="dist/assets/script.js"></script>
+{{/if}}
+```
+Will render the HTML for the _non-minified_ script tag:
+
+``` html
+<script src="dist/assets/script.js"></script>
+```
+
+### Example User-defined Variables
+
+* `title`: page title provided by the page yaml header
+* `url`: full URL of the page from the page root
+* `date`: date the page was generated
+
+---
 
 ## Collections
 
@@ -82,9 +110,6 @@ Assemble currently includes the following built-in collections:
 
 ### Collection items
 You may then add items to collections in the YAML front matter of any files that should include those collections:
-
-* `categories.category`: 
-* `tags.tag`:
 
 ```yaml
 ---
@@ -122,51 +147,6 @@ Collection methods currently use the [inflection](https://github.com/dreamerslab
 * `categories` converts to: `{ category: 'trees', pages: [] }`
 
 If words you wish to use are either missing or don't work properly, please let us know by [creating an Issue](https://github.com/assemble/assemble/issues/) on Assemble's GitHub repository.
-
-
-## User-defined variables / custom options 
-You may add any custom variable you require to the `assemble` task or target options. Custom variables are added to the _root of the data context_ and be available in any templates. 
-
-For example, given that the custom variable `production` is set to `false`:
-
-``` js
-assemble: {
-  options: {
-    production: false
-  },
-  ...
-}
-```
-This template:
-
-``` html
-{{#if production}}
-<script src="dist/assets/script.min.js"></script>
-{{else}}
-<script src="dist/assets/script.js"></script>
-{{/if}}
-```
-Will render the HTML for the _non-minified_ script tag:
-
-``` html
-<script src="dist/assets/script.js"></script>
-```
-
-### Example User-defined Variables
-
-* `title`: page title provided by the page yaml header
-* `url`: full URL of the page from the page root
-* `date`: date the page was generated
-
-
-## Grunt.js Options:
-* `expand` Set to `true` to enable the following options:
-* `cwd` All `src` matches are relative to (but don't include) this path.
-* `src` Pattern(s) to match, relative to the `cwd`.
-* `dest` Destination path prefix.
-* `ext` Replace any existing extension with this value in generated `dest` paths.
-* `flatten` Remove all path parts from generated `dest` paths.
-* `rename` This function is called for each matched `src` file, (after extension renaming and flattening). The `dest` and matched `src` path are passed in, and this function must return a new `dest` value.  If the same `dest` is returned more than once, each `src` which used it will be added to an array of sources for it.
 
 
 ## Related info
