@@ -1,6 +1,6 @@
 ## Assemble Options
 
-### [[data|Options Data]]
+### [[options.data|Options Data]]
 Type: `Object|Array` (optional)
 Default: `src/data`
 
@@ -12,7 +12,7 @@ options: { data: 'src/data/**/*.{json,yml}' }
 
 Note that `assemble` merges the task and target-level data for `options.data`.
 
-### [[layout|Options Layout]]
+### [[options.layout|Options Layout]]
 Type: `String` (optional)
 Default: `undefined`
 
@@ -24,7 +24,7 @@ Layouts are optional and may be defined at the task and/or [target][tasks-and-ta
 options: { layout: 'src/layouts/default.hbs' }
 ```
 
-### [[assets|Options Assets]]
+### [[options.assets|Options Assets]]
 Type: `String` (optional)
 Default: `undefined`
 
@@ -34,7 +34,7 @@ Path to the "assets" or "public" directory that will be used by dest files. Asse
 options: { assets: 'docs/assets' }
 ```
 
-### [[partials|Options Partials]]
+### [[options.partials|Options Partials]]
 Type:  `Object|Array` (optional)
 Default: `undefined`
 
@@ -46,14 +46,14 @@ options: { partials: 'src/partials/**/*.hbs' }
 Note that `assemble` merges the task and target-level data for `options.partials`.
 
 
-### flatten
+### options.flatten
 Type: `Boolean`
 Default: `false`
 
 Remove anything after (and including) the first "." in the destination path, then append this value. In other words, when they are are generated from different source folders this "flattens" them into the same destination directory. See [building the files object dynamically][files-object] for more information on files formats.
 
 
-### [[ext|Options Ext]]
+### [[options.ext|Options Ext]]
 Type: `String` (optional)
 Default: `.html`
 
@@ -81,7 +81,7 @@ assemble: {
 Learn more about the [[ext option|ext]].
 
 
-### [[engine|Options Engine]]
+### [[options.engine|Options Engine]]
 Type: `String` (optional)
 Default: `handlebars`
 
@@ -90,7 +90,7 @@ The engine to use for processing client-side templates. Assemble ships Handlebar
 Also, we welcome pull requests for additional template engines. If you have questions please create an [Issue][assemble-issues].
 
 
-### [[helpers|Options Helpers]]
+### [[options.helpers|Options Helpers]]
 Type: `Object|Array` (optional)
 Default: 100+ helpers from [helper-lib][] 
 
@@ -107,14 +107,14 @@ options: { helpers: 'your/custom/helpers' }
 
 ## [[YAML Front-Matter]] Options
 
-### [[layout|Options Layout]]
+### [[options.layout|Options Layout]]
 type: `string`
 default: `undefined`
 
 Specifies the [[layout|Layouts]] file to be used. Layouts defined in [[YFM|YAML front matter]] will override layouts defined in the Gruntfile.
 
 
-### published
+### options.published
 type: `boolean`
 default: true
 
