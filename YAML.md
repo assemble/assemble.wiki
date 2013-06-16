@@ -1,5 +1,9 @@
 # YAML 
 
+TODO:
+* Add examples
+* Describe more about how YAML is used in Assemble
+
 ### YAML front matter 
 
 > [YAML Front-Matter](https://github.com/mojombo/jekyll/wiki/YAML-Front-Matter) was made popular by Jekyll, the "blog-aware, static site generator" that powers GitHub Pages.
@@ -13,14 +17,11 @@ YAML front-matter is optionally used at the beginning of a page to define metada
 * See some great usage examples in assemble's [YAML test files](https://assemble/assemble/test/actual/yaml):
 
 
-## External Libs
 
+### [js-yaml][]
 Assemble uses [js-yaml][] for parsing and stringifying YAML data. 
 
-
-### [js-yaml][] options
-
-_THESE OPTIONS ARE BEING REWORKED AND MAY NOT BE AVAILABLE AT TIME OF READING. IF YOU HAVE QUESTIONS, PLEASE FEEL FREE TO CREATE AN ISSUE_.
+<span class="warning">Heads up! These options are being reworked and may not be available at time of reading. if you have questions, please feel free to create an issue.</span>
 
 The following options may be defined in `assemble.options` at the task or target level:
 
