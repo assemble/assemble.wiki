@@ -120,6 +120,6 @@ So now that we have defined an engine, Handlebars, Assemble knows to use that en
 
 [extensions.yml]: https://github.com/assemble/assemble/blob/master/lib/engine/extensions.yml "Valid extensions in Assemble"
 
----
 
+---
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._

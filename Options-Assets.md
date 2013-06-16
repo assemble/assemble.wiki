@@ -80,6 +80,6 @@ For the `assemble.main` target
 * [[Options]]
 * [[Variables]]
 
----
 
+---
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._
