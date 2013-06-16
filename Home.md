@@ -4,6 +4,18 @@
 
 ### [[Getting Started]]
 
+### Configuration
+
+
+
+* [[Options]]
+    * [[Ext|Options Ext]]
+    * [[Assets|Options Assets]]
+    * [[Custom Helpers|Options Helpers]]
+    * [[Assets|Options Assets]] 
+    * [[Layout|Options Layout]] 
+* [[Variables]]
+* [[Methods]]
 
 ### Templates
 
@@ -11,9 +23,8 @@
   * [[Layouts]]
 
 
-* [[Helpers]] 
+* [[Built-in Helpers]] 
 * [[Collections]] 
-* [[Assets]] 
 
 
 
@@ -29,6 +40,10 @@
 
 
 
+### Other
+
+* [[External Libraries]]
+
 
 ### Related Projects
 
@@ -39,6 +54,6 @@
 
 
 
----
 
+---
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._

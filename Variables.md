@@ -184,6 +184,6 @@ Will render the HTML for the _non-minified_ script tag:
 * `date`: date the page was generated
 
 
----
 
+---
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._

@@ -55,6 +55,6 @@ TODO...
 
 [helper-lib]: https://github.com/assemble/helper-lib "A large collection of useful handlebars helpers."
 
----
 
+---
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._

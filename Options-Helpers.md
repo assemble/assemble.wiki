@@ -1,3 +1,5 @@
+# `options.helpers`
+
 > Helpers manipulate the output of variables
 
 For the most part helper expressions follow this pattern: `{{ helper_name variable_name }}`. For example:

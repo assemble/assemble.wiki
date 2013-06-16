@@ -1,13 +1,7 @@
 # Layout
 
-> Layouts are commonly used with client-side templates as a quick way to "wrap" a number of [[pages]] with commonly used page "sections", such as the head, footer or navigation.
 
-
-## Defining Layouts
-Oftentimes you will need more than one layout for your project, so layouts can be defined using the `options.layout` variable at the task or target-level, or they can be specified at the page-level by adding a `layout` property to the [[YFM|YAML front matter]].
-
-
-### Recommendations
+## Layout recommendations
 1. **Task-level options**: Great for defining a "project-wide" default. 
 2. **Target-level options**: Override the "project default" in the `options` for each target. Offers greater control over which "types" of pages get which `layout`. 
 3. **Page-by-page**: If you require more granularity you can define a layout in the [[YFM|YAML front matter]] of a page
@@ -73,25 +67,6 @@ layout: path/to/layout.hbs
 ---
 ```
  
-
-## Layout FAQ
-* Layouts are optional
-* When a layout is specified, _it must include a `{{> body }}` tag to render content_ from any file that uses the layout. 
-* Layouts may be defined in the Gruntfile or in [[YFM|YAML front matter]] of a page. 
-* A layout defined for a target will override a layout defined at the task level.
-* A layout defined in [[YFM|YAML front matter]] will override a layout defined in the Gruntfile
-* [[Lo-dash templates]] can be used in YAML front-matter ayout. Path, file name and extension can be determined
-
-
-## Related info
-* [[Pages]]
-* [[Partials]]
-* [[Templates]]
-* [[YFM|YAML front matter]]
-
-
-
-
 
 ## Example usage
 Your imagination is the only limit to what can be done with layouts, so these are just examples.
@@ -189,9 +164,27 @@ _This page was generated using Grunt and [assemble][repo] on {{ today }}._
 [wiki]: https://github.com/assemble/assemble/wiki
 ```
 
+## Layout FAQ
+* Layouts are optional
+* When a layout is specified, _it must include a `{{> body }}` tag to render content_ from any file that uses the layout. 
+* Layouts may be defined in the Gruntfile or in [[YFM|YAML front matter]] of a page. 
+* A layout defined for a target will override a layout defined at the task level.
+* A layout defined in [[YFM|YAML front matter]] will override a layout defined in the Gruntfile
+* [[Lo-dash templates]] can be used in YAML front-matter ayout. Path, file name and extension can be determined
+
+
+## Related info
+* [[`options.layout`|Options Layout]]
+* [[Pages]]
+* [[Partials]]
+* [[Templates]]
+* [[YFM|YAML front matter]]
+
+
+
+
 
 
 
 ---
-
 _This file was generated using [Grunt.js](https://gruntjs.com) and [Assemble](https://github.com/assemble/assemble) on 06/16/2013._
