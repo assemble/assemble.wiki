@@ -1,8 +1,8 @@
 [[Home]]
 
-## [[About]]
+## [[ About]]
 
-### [[Getting Started]]
+### [[ Getting Started]]
 
 ### Configuration
 
