@@ -2,4 +2,4 @@
 
 Assemble's documentation can be found at <http://assemble.io>.
 
-Thanks!s
+Thanks!
